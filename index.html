@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শিক্ষক সফট — স্কুল ম্যানেজমেন্ট</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --p:#6366f1;--pd:#4f46e5;--pl:#e0e7ff;
+  --g:#10b981;--gd:#059669;--gl:#d1fae5;
+  --a:#f59e0b;--ad:#d97706;--al:#fef3c7;
+  --r:#f43f5e;--rd:#e11d48;--rl:#ffe4e6;
+  --s:#0ea5e9;--sd:#0284c7;--sl:#e0f2fe;
+  --v:#8b5cf6;--vl:#ede9fe;
+  --dark:#0f172a;--text:#1e293b;--muted:#64748b;
+  --border:#e2e8f0;--bg:#f8fafc;--white:#fff;
+}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(99,102,241,.3)}50%{box-shadow:0 0 40px rgba(99,102,241,.6)}}
+.fu{animation:fadeUp .3s ease both;}
+
+/* ===== LOGIN ===== */
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#1e1b4b 50%,#134e4a);position:relative;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.12;}
+.o1{width:400px;height:400px;background:var(--p);top:-120px;left:-120px;animation:pulse 5s infinite;}
+.o2{width:350px;height:350px;background:var(--g);bottom:-80px;right:-80px;animation:pulse 4s infinite .8s;}
+.o3{width:200px;height:200px;background:var(--r);top:40%;right:10%;animation:pulse 6s infinite 1.5s;}
+.lbox{position:relative;z-index:10;width:100%;max-width:420px;padding:16px;}
+.lhdr{text-align:center;margin-bottom:24px;}
+.licon{width:66px;height:66px;border-radius:18px;background:linear-gradient(135deg,var(--p),var(--g));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;animation:glow 3s infinite;}
+.ltitle{font-size:24px;font-weight:700;color:#fff;}
+.lsub{font-size:13px;color:rgba(255,255,255,.5);margin-top:4px;}
+.lcard{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px;}
+.rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:22px;}
+.rtab{padding:10px 5px;border-radius:11px;border:2px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.5);cursor:pointer;font-family:'Hind Siliguri',sans-serif;font-size:11px;font-weight:500;transition:all .2s;text-align:center;}
+.rtab span{display:block;font-size:18px;margin-bottom:3px;}
+.rtab.active{border-color:var(--p);background:rgba(99,102,241,.25);color:#fff;}
+.fl{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:6px;}
+.fi{width:100%;padding:11px 14px;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.12);border-radius:10px;font-size:14px;color:#fff;font-family:'Hind Siliguri',sans-serif;outline:none;transition:border .2s;margin-bottom:13px;}
+.fi::placeholder{color:rgba(255,255,255,.3);}
+.fi:focus{border-color:var(--p);}
+.btn-login{width:100%;padding:13px;background:linear-gradient(135deg,var(--p),var(--g));color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Hind Siliguri',sans-serif;transition:transform .15s,box-shadow .2s;margin-top:3px;}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(99,102,241,.5);}
+.dhint{margin-top:16px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:12px 14px;}
+.dht{color:rgba(255,255,255,.6);font-size:11px;font-weight:700;margin-bottom:6px;}
+.dhr{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.4);margin-bottom:3px;}
+.dhr b{color:rgba(255,255,255,.7);}
+
+/* ===== APP ===== */
+#app{display:none;min-height:100vh;flex-direction:column;}
+#app.show{display:flex;}
+
+/* TOPBAR */
+.topbar{height:56px;background:#fff;border-bottom:2px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.tb-logo{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.tb-ic{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--p),var(--g));display:flex;align-items:center;justify-content:center;font-size:14px;}
+.tb-n{font-size:15px;font-weight:700;color:var(--dark);}
+.tb-s{font-size:10px;color:var(--muted);}
+.tb-sep{width:1px;height:28px;background:var(--border);flex-shrink:0;}
+/* Back button — always visible */
+#backBtn{display:none;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;border:2px solid var(--border);background:#fff;color:var(--text);cursor:pointer;font-size:12px;font-weight:600;font-family:'Hind Siliguri',sans-serif;transition:all .2s;white-space:nowrap;}
+#backBtn:hover{border-color:var(--p);color:var(--p);}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.rb{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
+.rbp{background:var(--pl);color:var(--pd);}
+.rbt{background:var(--gl);color:var(--gd);}
+.rbs{background:var(--sl);color:var(--sd);}
+.tb-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0;}
+.btn-out{padding:5px 11px;border-radius:8px;border:2px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;font-size:12px;font-family:'Hind Siliguri',sans-serif;font-weight:500;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.btn-out:hover{border-color:var(--r);color:var(--r);}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden;}
+
+/* SIDEBAR — hidden on mobile */
+.sidebar{width:200px;background:#fff;border-right:2px solid var(--border);padding:12px 8px;display:flex;flex-direction:column;gap:3px;overflow-y:auto;flex-shrink:0;}
+.sb-sec{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:1px;padding:8px 8px 4px;margin-top:5px;}
+.ni{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:all .2s;color:var(--muted);font-size:13px;font-weight:500;border:none;background:transparent;width:100%;text-align:left;font-family:'Hind Siliguri',sans-serif;}
+.ni:hover{background:var(--bg);color:var(--text);}
+.ni.active{background:var(--pl);color:var(--pd);font-weight:600;}
+.ni .ic{font-size:16px;flex-shrink:0;}
+.nbadge{margin-left:auto;background:var(--r);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:8px;}
+
+/* BOTTOM NAV — mobile only */
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--border);z-index:99;padding:6px 0 max(6px,env(safe-area-inset-bottom));box-shadow:0 -4px 12px rgba(0,0,0,.08);}
+.bnav-items{display:flex;justify-content:space-around;align-items:center;}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;border:none;background:transparent;cursor:pointer;font-family:'Hind Siliguri',sans-serif;color:var(--muted);font-size:10px;font-weight:500;transition:color .2s;min-width:52px;}
+.bn-item .bnic{font-size:20px;}
+.bn-item.active{color:var(--p);}
+
+.main{flex:1;overflow-y:auto;padding:16px;}
+/* Mobile main needs bottom padding for bnav */
+
+/* ===== COMMON ===== */
+.card{background:#fff;border-radius:12px;padding:16px;border:1px solid var(--border);box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.card-t{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.st{font-size:15px;font-weight:700;color:var(--dark);}
+.btn{padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:600;font-family:'Hind Siliguri',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:5px;}
+.btn:active{transform:scale(.97);}
+.bp{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;}
+.bg2{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;}
+.br2{background:linear-gradient(135deg,var(--r),var(--rd));color:#fff;}
+.ba2{background:linear-gradient(135deg,var(--a),var(--ad));color:#fff;}
+.bo{background:#fff;color:var(--text);border:2px solid var(--border);}
+.bsm{padding:5px 10px;font-size:11px;border-radius:7px;}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600;}
+.bdg{background:var(--gl);color:var(--gd);}
+.bdr{background:var(--rl);color:var(--rd);}
+.bda{background:var(--al);color:var(--ad);}
+.bdb{background:var(--sl);color:var(--sd);}
+.bdp{background:var(--pl);color:var(--pd);}
+.prog-w{height:6px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.prog-b{height:100%;border-radius:4px;}
+.alert{padding:11px 14px;border-radius:9px;font-size:13px;margin-bottom:12px;display:flex;align-items:flex-start;gap:8px;}
+.ag{background:var(--gl);color:var(--gd);border:1px solid #6ee7b7;}
+.ar{background:var(--rl);color:var(--rd);border:1px solid #fda4af;}
+.aa{background:var(--al);color:var(--ad);}
+.ab{background:var(--sl);color:var(--sd);}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(3px);padding:16px;}
+.modal-bg.open{display:flex;}
+.modal{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;animation:fadeUp .3s ease;}
+.mhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.mt{font-size:16px;font-weight:700;color:var(--dark);}
+.mc{width:28px;height:28px;border-radius:7px;border:none;background:var(--bg);cursor:pointer;font-size:16px;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.ffl{display:block;font-size:12px;font-weight:600;color:var(--text);margin-bottom:5px;}
+.ffi,.ffsel{width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:9px;font-size:13px;font-family:'Hind Siliguri',sans-serif;outline:none;transition:border .2s;background:#fff;}
+.ffi:focus,.ffsel:focus{border-color:var(--p);}
+.mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);}
+.toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%) translateY(20px);z-index:1000;background:var(--dark);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;opacity:0;transition:all .3s ease;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* STAT GRID */
+.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
+.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;}
+.sg2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px;}
+.scard{background:#fff;border-radius:12px;padding:14px;border:1px solid var(--border);text-align:center;transition:transform .2s;}
+.scard:hover{transform:translateY(-2px);}
+.sc-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;margin:0 auto 8px;}
+.sc-val{font-size:22px;font-weight:700;color:var(--dark);}
+.sc-lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* CLASS CARDS */
+.cls-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px;}
+.cls-card{background:#fff;border-radius:12px;padding:14px;border:2px solid var(--border);cursor:pointer;transition:all .2s;text-align:center;position:relative;overflow:hidden;}
+.cls-card:hover{border-color:var(--p);transform:translateY(-2px);box-shadow:0 6px 16px rgba(99,102,241,.12);}
+.cls-card.sel{border-color:var(--p);background:var(--pl);}
+.cls-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.cls-card:nth-child(1)::before{background:linear-gradient(90deg,var(--p),var(--v));}
+.cls-card:nth-child(2)::before{background:linear-gradient(90deg,var(--g),var(--s));}
+.cls-card:nth-child(3)::before{background:linear-gradient(90deg,var(--a),var(--r));}
+.cls-card:nth-child(4)::before{background:linear-gradient(90deg,var(--r),var(--v));}
+.cls-card:nth-child(5)::before{background:linear-gradient(90deg,var(--s),var(--p));}
+.ccn{font-size:13px;font-weight:700;color:var(--dark);}
+.ccv{font-size:20px;font-weight:700;color:var(--p);margin:4px 0;}
+.ccs{font-size:10px;color:var(--muted);}
+
+/* TABLE */
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:var(--bg);}
+th{padding:9px 12px;text-align:left;font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.4px;border-bottom:2px solid var(--border);white-space:nowrap;}
+td{padding:10px 12px;border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:#f8faff;}
+.sa{display:flex;align-items:center;gap:8px;}
+.av{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;flex-shrink:0;}
+.sn{font-weight:600;color:var(--dark);font-size:13px;}
+.sid{font-size:11px;color:var(--muted);}
+
+/* ATTENDANCE */
+.att-tog{display:flex;gap:5px;}
+.att-btn{padding:4px 9px;border-radius:7px;border:2px solid var(--border);background:#fff;cursor:pointer;font-size:12px;font-family:'Hind Siliguri',sans-serif;font-weight:600;transition:all .15s;}
+.att-btn.marked-p{background:var(--gl);border-color:var(--gd);color:var(--gd);}
+.att-btn.marked-a{background:var(--rl);border-color:var(--rd);color:var(--rd);}
+.att-btn.marked-h{background:var(--al);border-color:var(--ad);color:var(--ad);}
+
+/* ATT CALENDAR */
+.att-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.att-cal-hdr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;}
+.ach{text-align:center;font-size:9px;font-weight:700;color:var(--muted);}
+.acd{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
+.acp{background:var(--gl);color:var(--gd);}
+.aca{background:var(--rl);color:var(--rd);}
+.acH{background:var(--al);color:var(--ad);}
+
+/* FEE MONTHS */
+.fee-mths{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;}
+.fee-m{border-radius:9px;padding:10px 8px;text-align:center;border:2px solid var(--border);cursor:pointer;transition:all .2s;}
+.fee-m:hover{transform:scale(1.03);}
+.fee-m.paid{background:var(--gl);border-color:#6ee7b7;}
+.fee-m.unpaid{background:var(--rl);border-color:#fda4af;}
+.fee-m.cur{border-color:var(--ad)!important;box-shadow:0 0 0 2px var(--al);}
+.fmn{font-size:10px;font-weight:700;}
+.fma{font-size:13px;font-weight:700;margin-top:2px;}
+.fms{font-size:9px;margin-top:2px;}
+
+/* PROFILE HERO */
+.phero{background:linear-gradient(135deg,var(--pd),var(--v),var(--sd));border-radius:14px;padding:22px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;}
+.phero::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.07);}
+
+/* AI */
+.ai-wrap{background:#fff;border-radius:12px;border:1px solid var(--border);display:flex;flex-direction:column;height:calc(100vh - 200px);min-height:350px;overflow:hidden;}
+.ai-hdr{padding:12px 16px;background:linear-gradient(135deg,#4f46e5,#7c3aed,#059669);display:flex;align-items:center;gap:9px;}
+.ai-orb{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.ai-on{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite;}
+.ai-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;}
+.ai-msg{max-width:82%;animation:fadeUp .25s ease;}
+.ai-bot{background:linear-gradient(135deg,var(--pl),var(--sl));border:1px solid var(--border);border-radius:4px 13px 13px 13px;padding:10px 13px;color:var(--dark);font-size:13px;line-height:1.6;align-self:flex-start;}
+.ai-usr{background:linear-gradient(135deg,var(--p),var(--pd));border-radius:13px 4px 13px 13px;padding:10px 13px;color:#fff;font-size:13px;line-height:1.6;align-self:flex-end;margin-left:auto;}
+.ai-chips{padding:7px 12px;display:flex;gap:5px;flex-wrap:wrap;border-top:1px solid var(--border);background:var(--bg);}
+.ai-chip{padding:5px 10px;border-radius:20px;border:1.5px solid var(--p);background:var(--pl);color:var(--pd);font-size:11px;cursor:pointer;font-family:'Hind Siliguri',sans-serif;font-weight:500;transition:all .15s;}
+.ai-chip:hover{background:var(--p);color:#fff;}
+.ai-ir{padding:9px 12px;display:flex;gap:7px;border-top:1px solid var(--border);}
+.ai-inp{flex:1;padding:10px 13px;border:2px solid var(--border);border-radius:10px;font-size:13px;font-family:'Hind Siliguri',sans-serif;outline:none;transition:border .2s;}
+.ai-inp:focus{border-color:var(--p);}
+.ai-send{width:40px;height:40px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--p),var(--g));color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--p);animation:bounce .8s infinite;display:inline-block;margin:0 2px;}
+.typing span:nth-child(2){animation-delay:.15s;}
+.typing span:nth-child(3){animation-delay:.3s;}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media(max-width:640px){
+  .sidebar{display:none;}
+  .bnav{display:block;}
+  .main{padding:12px;padding-bottom:80px;}
+  .sg4{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .sg3{grid-template-columns:repeat(3,1fr);gap:8px;}
+  .cls-grid{grid-template-columns:repeat(3,1fr);gap:8px;}
+  .ccv{font-size:16px;}
+  .ccn{font-size:11px;}
+  .fee-mths{grid-template-columns:repeat(3,1fr);}
+  .fg2{grid-template-columns:1fr;}
+  .tb-s{display:none;}
+  #tbDate{display:none!important;}
+  .tb-sep{display:none;}
+  .toast{bottom:80px;}
+  .ai-wrap{height:calc(100vh - 160px);}
+  th,td{padding:8px 10px;}
+}
+@media(max-width:380px){
+  .cls-grid{grid-template-columns:repeat(2,1fr);}
+  .sg4{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="lbox fu">
+    <div class="lhdr">
+      <div class="licon">🏫</div>
+      <div class="ltitle">শিক্ষক সফট</div>
+      <div class="lsub">আধুনিক স্কুল ম্যানেজমেন্ট সিস্টেম</div>
+    </div>
+    <div class="lcard">
+      <div class="rtabs">
+        <button class="rtab active" onclick="setRole('principal',this)"><span>👨‍💼</span>প্রধান শিক্ষক</button>
+        <button class="rtab" onclick="setRole('teacher',this)"><span>👩‍🏫</span>সহকারী শিক্ষক</button>
+        <button class="rtab" onclick="setRole('student',this)"><span>👨‍🎓</span>স্টুডেন্ট</button>
+      </div>
+      <label class="fl">আইডি নম্বর</label>
+      <input class="fi" id="lid" value="PRIN001" placeholder="আইডি লিখুন...">
+      <label class="fl">পাসওয়ার্ড</label>
+      <input class="fi" type="password" id="lpass" value="1234" placeholder="পাসওয়ার্ড...">
+      <button class="btn-login" onclick="doLogin()">🔐 প্রবেশ করুন</button>
+      <div class="dhint">
+        <div class="dht">📋 ডেমো লগিন</div>
+        <div class="dhr"><span>প্রধান শিক্ষক</span><b>PRIN001 / 1234</b></div>
+        <div class="dhr"><span>সহকারী শিক্ষক</span><b>TEACH001 / 1234</b></div>
+        <div class="dhr"><span>স্টুডেন্ট</span><b>STU001 / 1234</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="tb-logo">
+      <div class="tb-ic">🏫</div>
+      <div>
+        <div class="tb-n">শিক্ষক সফট</div>
+        <div class="tb-s">গ্রিন হাই স্কুল</div>
+      </div>
+    </div>
+    <div class="tb-sep"></div>
+    <!-- BACK BUTTON — always visible when not on home -->
+    <button id="backBtn" onclick="goHome()">← ড্যাশবোর্ড</button>
+    <span class="rb" id="tbRole"></span>
+    <div class="tb-right">
+      <div id="tbDate" style="font-size:11px;color:var(--muted)"></div>
+      <div class="tb-av" id="tbAv" style="background:linear-gradient(135deg,var(--p),var(--g))"></div>
+      <button class="btn-out" onclick="doLogout()">বের হন</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main" id="main"></div>
+  </div>
+  <!-- BOTTOM NAV (mobile) -->
+  <nav class="bnav" id="bnav"></nav>
+</div>
+
+<div class="modal-bg" id="modal"><div class="modal" id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+const today=new Date();
+const todayStr=today.toLocaleDateString('bn-BD',{year:'numeric',month:'long',day:'numeric'});
+const months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const curMonth=months[today.getMonth()];
+const clsList=['ক্লাস ৬','ক্লাস ৭','ক্লাস ৮','ক্লাস ৯','ক্লাস ১০'];
+const clsFee={'ক্লাস ৬':800,'ক্লাস ৭':900,'ক্লাস ৮':1000,'ক্লাস ৯':1200,'ক্লাস ১০':1500};
+const clsExamFee={'ক্লাস ৬':300,'ক্লাস ৭':350,'ক্লাস ৮':400,'ক্লাস ৯':500,'ক্লাস ১০':1200};
+const avColors=['#6366f1','#10b981','#f59e0b','#f43f5e','#0ea5e9','#8b5cf6'];
+const getAC=n=>avColors[n.charCodeAt(0)%avColors.length];
+
+// Generate students
+function makeStudents(){
+  const mn=['রাহিম','করিম','সালাম','জাহিদ','তানভীর','রনি','সজীব','নাফিস','রাফি','তৌফিক','শাহীন','বাশার','ইমন','সাগর','নাহিদ','সুমন','রাব্বি','ওমর','আরিফ','জুনায়েদ','সাকিব','রিয়াদ','ফাহিম','নাবিল','আলিফ'];
+  const fn=['ফাতেমা','সুমাইয়া','নাসরিন','রিতু','তামান্না','সাবিনা','রিমা','নীলা','পলি','মুনিয়া','রেহানা','সোনিয়া','লিমা','মাহিয়া','তিশা','নুপুর','শান্তা','মেঘলা','বর্ষা','ঝর্না','মিম','সুমি','রোজা','নিলুফার','শিলা'];
+  const counts={'ক্লাস ৬':45,'ক্লাস ৭':50,'ক্লাস ৮':48,'ক্লাস ৯':52,'ক্লাস ১০':46};
+  let all=[],id=1;
+  clsList.forEach(cls=>{
+    const cnt=counts[cls];
+    for(let i=0;i<cnt;i++){
+      const male=Math.random()>0.45;
+      const namePool=male?mn:fn;
+      const name=namePool[i%namePool.length]+(male?' মিয়া':' বেগম');
+      const paidM=Math.floor(Math.random()*4);
+      const fees=months.slice(0,5).map((m,mi)=>({month:m,amount:clsFee[cls],paid:mi<paidM,date:mi<paidM?`${Math.floor(Math.random()*5)+1} ${m} ২০২৫`:'—'}));
+      const attDays=Array.from({length:30},()=>{const r=Math.random();return r<.04?'H':r<.14?'A':'P';});
+      const subs=[
+        {sub:'বাংলা',marks:Math.floor(Math.random()*35)+50,total:100},
+        {sub:'ইংরেজি',marks:Math.floor(Math.random()*35)+45,total:100},
+        {sub:'গণিত',marks:Math.floor(Math.random()*40)+45,total:100},
+        {sub:'বিজ্ঞান',marks:Math.floor(Math.random()*35)+50,total:100},
+        {sub:'ইতিহাস',marks:Math.floor(Math.random()*30)+55,total:100},
+      ];
+      all.push({
+        id:`STU${String(id).padStart(3,'0')}`,name,class:cls,
+        roll:String(i+1).padStart(2,'0'),gender:male?'ছেলে':'মেয়ে',
+        status:Math.random()>.06?'active':'inactive',
+        phone:`017${Math.floor(Math.random()*90000000+10000000)}`,
+        session:'২০২৪-২০২৫',fees,
+        examFee:{name:'বার্ষিক পরীক্ষা ফি',amount:clsExamFee[cls],paid:Math.random()>.5},
+        results:[{exam:'প্রথম সাময়িক',subjects:subs}],
+        att:{present:attDays.filter(d=>d==='P').length,absent:attDays.filter(d=>d==='A').length,holiday:attDays.filter(d=>d==='H').length,days:attDays},
+        todayAtt:attDays[attDays.length-1],
+      });
+      id++;
+    }
+  });
+  return all;
+}
+
+const students=makeStudents();
+const users={
+  'PRIN001':{role:'principal',name:'মোঃ আবদুল করিম',pass:'1234'},
+  'TEACH001':{role:'teacher',name:'নাসরিন বেগম',pass:'1234',class:'ক্লাস ৭'},
+  'TEACH002':{role:'teacher',name:'রফিকুল ইসলাম',pass:'1234',class:'ক্লাস ৬'},
+  'STU001':{role:'student',name:students[0].name,pass:'1234',stuId:'STU001'},
+};
+
+let curRole='principal',curNav='',curCls='ক্লাস ৯',chatHistory=[],homeNav='dashboard';
+
+// ===== AUTH =====
+function setRole(r,btn){
+  curRole=r;
+  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const ids={principal:'PRIN001',teacher:'TEACH001',student:'STU001'};
+  document.getElementById('lid').value=ids[r];
+}
+function doLogin(){
+  const id=document.getElementById('lid').value.trim();
+  const pass=document.getElementById('lpass').value.trim();
+  const u=users[id];
+  if(!u||u.pass!==pass){toast('❌ আইডি বা পাসওয়ার্ড ভুল!');return;}
+  curRole=u.role;
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('app').style.display='flex';
+  const rb=document.getElementById('tbRole');
+  rb.textContent=curRole==='principal'?'👨‍💼 প্রধান শিক্ষক':curRole==='teacher'?'👩‍🏫 শিক্ষক':'👨‍🎓 স্টুডেন্ট';
+  rb.className='rb '+(curRole==='principal'?'rbp':curRole==='teacher'?'rbt':'rbs');
+  document.getElementById('tbAv').textContent=u.name[0];
+  document.getElementById('tbDate').textContent='📅 '+todayStr;
+  chatHistory=[{r:'bot',t:'আমি আপনার AI সহকারী 🤖\nযেকোনো প্রশ্ন করুন — বাংলা বা Banglish!\n\nযেমন: "ক্লাস ৯ আজ কতজন অনুপস্থিত?"'}];
+  homeNav=curRole==='principal'?'dashboard':curRole==='teacher'?'myclass':'myprofile';
+  buildSidebar();
+  buildBNav();
+  nav(homeNav);
+}
+function doLogout(){
+  document.getElementById('loginPage').style.display='flex';
+  document.getElementById('app').style.display='none';
+  document.querySelectorAll('.rtab').forEach((b,i)=>b.classList.toggle('active',i===0));
+}
+function goHome(){nav(homeNav);}
+
+// ===== SIDEBAR =====
+const navItems={
+  principal:[
+    {id:'dashboard',ic:'📊',lb:'ড্যাশবোর্ড'},
+    {id:'classes',ic:'🏫',lb:'ক্লাস ভিত্তিক'},
+    {id:'allstu',ic:'👥',lb:'সব স্টুডেন্ট'},
+    {id:'fees',ic:'💰',lb:'বেতন'},
+    {id:'attendance',ic:'📅',lb:'উপস্থিতি'},
+    {id:'results',ic:'📝',lb:'রেজাল্ট'},
+    {id:'teachers',ic:'👩‍🏫',lb:'শিক্ষকবৃন্দ'},
+    {id:'ai',ic:'🤖',lb:'AI সহকারী'},
+    {id:'settings',ic:'⚙️',lb:'সেটিংস'},
+  ],
+  teacher:[
+    {id:'myclass',ic:'🏫',lb:'আমার ক্লাস'},
+    {id:'takeatt',ic:'📅',lb:'উপস্থিতি নিন'},
+    {id:'givefee',ic:'💰',lb:'বেতন'},
+    {id:'giveresult',ic:'📝',lb:'নম্বর দিন'},
+  ],
+  student:[
+    {id:'myprofile',ic:'👤',lb:'আমার তথ্য'},
+    {id:'myfees',ic:'💰',lb:'বেতন'},
+    {id:'myresults',ic:'📝',lb:'রেজাল্ট'},
+    {id:'myatt',ic:'📅',lb:'উপস্থিতি'},
+  ],
+};
+function buildSidebar(){
+  const items=navItems[curRole]||[];
+  document.getElementById('sidebar').innerHTML='<div class="sb-sec">MENU</div>'+
+    items.map(n=>`<button class="ni ${n.id===curNav?'active':''}" onclick="nav('${n.id}')">
+      <span class="ic">${n.ic}</span>${n.lb}
+      ${n.id==='fees'&&curRole==='principal'?`<span class="nbadge">${students.filter(s=>s.fees.some(f=>!f.paid)).length}</span>`:''}
+    </button>`).join('');
+}
+function buildBNav(){
+  const items=(navItems[curRole]||[]).slice(0,5);
+  document.getElementById('bnav').innerHTML=`<div class="bnav-items">${items.map(n=>`
+    <button class="bn-item ${n.id===curNav?'active':''}" onclick="nav('${n.id}')">
+      <span class="bnic">${n.ic}</span>${n.lb}
+    </button>`).join('')}</div>`;
+}
+
+function nav(id){
+  curNav=id;
+  buildSidebar();buildBNav();
+  // Show/hide back button
+  const bb=document.getElementById('backBtn');
+  bb.style.display=(id!==homeNav)?'flex':'none';
+  const views={
+    dashboard:renderDashboard,classes:renderClasses,allstu:renderAllStu,
+    fees:renderFees,attendance:renderAttendance,results:renderResults,
+    teachers:renderTeachers,ai:renderAI,settings:renderSettings,
+    myclass:renderMyClass,takeatt:renderMyClass,givefee:renderGiveFee,giveresult:renderGiveResult,
+    myprofile:renderMyProfile,myfees:renderMyFees,myresults:renderMyResults,myatt:renderMyAtt,
+  };
+  if(views[id])views[id]();
+}
+
+function set(h){document.getElementById('main').innerHTML=`<div class="fu">${h}</div>`;}
+
+// ===== PRINCIPAL =====
+function renderDashboard(){
+  const active=students.filter(s=>s.status==='active');
+  const totalDue=students.reduce((a,s)=>a+s.fees.filter(f=>!f.paid).reduce((x,f)=>x+f.amount,0)+(!s.examFee.paid?s.examFee.amount:0),0);
+  const totalCol=students.reduce((a,s)=>a+s.fees.filter(f=>f.paid).reduce((x,f)=>x+f.amount,0),0);
+  const todayAbs=active.filter(s=>s.todayAtt==='A').length;
+  set(`
+  <div class="sh"><div class="st">📊 ড্যাশবোর্ড</div><div style="font-size:11px;color:var(--muted)">${todayStr}</div></div>
+  <div class="sg4">
+    ${[
+      {ic:'👨‍🎓',val:active.length,lbl:'সক্রিয় স্টুডেন্ট',c:'var(--pl)'},
+      {ic:'💰',val:'৳'+Math.round(totalCol/1000)+'K',lbl:'মোট আদায়',c:'var(--gl)'},
+      {ic:'⚠️',val:'৳'+Math.round(totalDue/1000)+'K',lbl:'মোট বকেয়া',c:'var(--rl)'},
+      {ic:'📅',val:todayAbs,lbl:'আজ অনুপস্থিত',c:'var(--al)'},
+    ].map(s=>`<div class="scard"><div class="sc-ic" style="background:${s.c}">${s.ic}</div><div class="sc-val">${s.val}</div><div class="sc-lbl">${s.lbl}</div></div>`).join('')}
+  </div>
+  <div class="cls-grid" id="clsCards">
+    ${clsList.map(c=>{
+      const cls=students.filter(s=>s.class===c&&s.status==='active');
+      const abs=cls.filter(s=>s.todayAtt==='A').length;
+      return `<div class="cls-card" onclick="curCls='${c}';nav('classes')">
+        <div class="ccn">${c}</div><div class="ccv">${cls.length}</div><div class="ccs">জন</div>
+        <div style="margin-top:6px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap">
+          <span class="badge bdg" style="font-size:9px">✅${cls.length-abs}</span>
+          <span class="badge bdr" style="font-size:9px">❌${abs}</span>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="card">
+      <div class="card-t">⚠️ বকেয়া তালিকা</div>
+      ${students.filter(s=>s.fees.some(f=>!f.paid)).slice(0,5).map(s=>{
+        const due=s.fees.filter(f=>!f.paid).reduce((x,f)=>x+f.amount,0);
+        return `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="viewStu('${s.id}')">
+          <div class="av" style="background:${getAC(s.name)};width:30px;height:30px;border-radius:7px;font-size:11px">${s.name[0]}</div>
+          <div style="flex:1"><div class="sn" style="font-size:12px">${s.name}</div><div class="sid">${s.class}</div></div>
+          <span class="badge bdr">৳${due.toLocaleString()}</span>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="card">
+      <div class="card-t">📊 বেতন আদায়ের হার</div>
+      ${clsList.map(c=>{
+        const cls=students.filter(s=>s.class===c);
+        const p=cls.reduce((a,s)=>a+s.fees.filter(f=>f.paid).length,0);
+        const t=cls.reduce((a,s)=>a+s.fees.length,0);
+        const pct=t?Math.round(p/t*100):0;
+        return `<div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+            <span>${c}</span><span style="font-weight:700;color:var(--pd)">${pct}%</span>
+          </div>
+          <div class="prog-w"><div class="prog-b" style="width:${pct}%;background:linear-gradient(90deg,var(--p),var(--g))"></div></div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`);
+}
+
+function renderClasses(){
+  const cls=students.filter(s=>s.class===curCls&&s.status==='active');
+  const abs=cls.filter(s=>s.todayAtt==='A').length;
+  const due=cls.reduce((a,s)=>a+s.fees.filter(f=>!f.paid).reduce((x,f)=>x+f.amount,0),0);
+  set(`
+  <div class="sh"><div class="st">🏫 ক্লাস ভিত্তিক</div><button class="btn bp bsm" onclick="openAddStu()">➕ নতুন</button></div>
+  <div class="cls-grid">
+    ${clsList.map(c=>`<div class="cls-card ${c===curCls?'sel':''}" onclick="curCls='${c}';renderClasses()">
+      <div class="ccn">${c}</div>
+      <div class="ccv">${students.filter(s=>s.class===c&&s.status==='active').length}</div>
+    </div>`).join('')}
+  </div>
+  <div class="sg4" style="margin-bottom:14px">
+    ${[
+      {ic:'👨‍🎓',val:cls.length,lbl:'মোট স্টুডেন্ট',c:'var(--pl)'},
+      {ic:'✅',val:cls.length-abs,lbl:'আজ উপস্থিত',c:'var(--gl)'},
+      {ic:'❌',val:abs,lbl:'আজ অনুপস্থিত',c:'var(--rl)'},
+      {ic:'💰',val:'৳'+due.toLocaleString(),lbl:'বকেয়া',c:'var(--al)'},
+    ].map(s=>`<div class="scard"><div class="sc-ic" style="background:${s.c}">${s.ic}</div><div class="sc-val">${s.val}</div><div class="sc-lbl">${s.lbl}</div></div>`).join('')}
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div style="padding:12px 16px;border-bottom:1px solid var(--border);font-weight:700;font-size:13px">${curCls} — সব স্টুডেন্ট</div>
+    <div class="twrap"><table>
+      <thead><tr><th>নাম</th><th>রোল</th><th>আজ</th><th>${curMonth} বেতন</th><th>বকেয়া</th><th></th></tr></thead>
+      <tbody>${cls.map(s=>{
+        const cf=s.fees.find(f=>f.month===curMonth);
+        const td=s.fees.filter(f=>!f.paid).reduce((a,f)=>a+f.amount,0)+(!s.examFee.paid?s.examFee.amount:0);
+        return `<tr>
+          <td><div class="sa"><div class="av" style="background:${getAC(s.name)}">${s.name[0]}</div><div><div class="sn">${s.name}</div><div class="sid">${s.id}</div></div></div></td>
+          <td>${s.roll}</td>
+          <td><span class="badge ${s.todayAtt==='P'?'bdg':s.todayAtt==='A'?'bdr':'bda'}">${s.todayAtt==='P'?'✅':s.todayAtt==='A'?'❌':'🏖️'}</span></td>
+          <td>${cf?`<span class="badge ${cf.paid?'bdg':'bdr'}">${cf.paid?'✅পরিশোধ':'⏳বাকি'}</span>`:'—'}</td>
+          <td>${td>0?`<span style="color:var(--rd);font-weight:700;font-size:12px">৳${td.toLocaleString()}</span>`:'<span class="badge bdg">✅</span>'}</td>
+          <td><button class="btn bp bsm" onclick="viewStu('${s.id}')">দেখুন</button></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div>
+  </div>`);
+}
+
+function renderAllStu(){
+  set(`
+  <div class="sh"><div class="st">👥 সব স্টুডেন্ট</div><button class="btn bp bsm" onclick="openAddStu()">➕ নতুন</button></div>
+  <div style="display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap">
+    <input style="flex:1;min-width:160px;padding:9px 13px;border:2px solid var(--border);border-radius:9px;font-family:'Hind Siliguri',sans-serif;font-size:13px;outline:none" placeholder="নাম বা আইডি..." oninput="filterAS(this.value)" id="asq">
+    ${clsList.map(c=>`<button class="btn bo bsm" onclick="filterASC('${c}')">${c}</button>`).join('')}
+    <button class="btn bo bsm" onclick="filterAS('')">সব</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden" id="asTable">${buildASTable(students.filter(s=>s.status==='active').slice(0,40))}</div>
+  <div style="font-size:11px;color:var(--muted);margin-top:6px;text-align:center">মোট ${students.filter(s=>s.status==='active').length} জন সক্রিয় — ক্লাস ফিল্টার করুন</div>`);
+}
+function filterASC(c){document.getElementById('asTable').innerHTML=buildASTable(students.filter(s=>s.class===c&&s.status==='active'));}
+function filterAS(q){
+  const l=q?students.filter(s=>s.name.includes(q)||s.id.toLowerCase().includes(q.toLowerCase())):students.filter(s=>s.status==='active').slice(0,40);
+  document.getElementById('asTable').innerHTML=buildASTable(l);
+}
+function buildASTable(list){
+  return `<div class="twrap"><table><thead><tr><th>স্টুডেন্ট</th><th>ক্লাস</th><th>অবস্থা</th><th>বকেয়া</th><th></th></tr></thead><tbody>
+  ${list.map(s=>{const due=s.fees.filter(f=>!f.paid).reduce((a,f)=>a+f.amount,0)+(!s.examFee.paid?s.examFee.amount:0);
+  return `<tr><td><div class="sa"><div class="av" style="background:${getAC(s.name)}">${s.name[0]}</div><div><div class="sn">${s.name}</div><div class="sid">${s.id}</div></div></div></td>
+  <td>${s.class}</td>
+  <td><span class="badge ${s.status==='active'?'bdg':'bdr'}">${s.status==='active'?'✅সক্রিয়':'❌নিষ্ক্রিয়'}</span></td>
+  <td>${due>0?`<span style="color:var(--rd);font-weight:600;font-size:12px">৳${due.toLocaleString()}</span>`:'<span class="badge bdg">✅</span>'}</td>
+  <td><button class="btn bp bsm" onclick="viewStu('${s.id}')">দেখুন</button></td>
+  </tr>`;}).join('')}</tbody></table></div>`;
+}
+
+function renderFees(){
+  const tc=students.reduce((a,s)=>a+s.fees.filter(f=>f.paid).reduce((x,f)=>x+f.amount,0),0);
+  const td=students.reduce((a,s)=>a+s.fees.filter(f=>!f.paid).reduce((x,f)=>x+f.amount,0)+(!s.examFee.paid?s.examFee.amount:0),0);
+  set(`
+  <div class="sh"><div class="st">💰 বেতন ব্যবস্থাপনা</div></div>
+  <div class="sg3" style="margin-bottom:16px">
+    <div class="card" style="background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border:none;text-align:center">
+      <div style="font-size:11px;opacity:.8">মোট আদায়</div>
+      <div style="font-size:22px;font-weight:700;margin:6px 0">৳${tc.toLocaleString()}</div>
+      <div style="font-size:10px;opacity:.7">এই সেশনে</div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,var(--r),var(--rd));color:#fff;border:none;text-align:center">
+      <div style="font-size:11px;opacity:.8">মোট বকেয়া</div>
+      <div style="font-size:22px;font-weight:700;margin:6px 0">৳${td.toLocaleString()}</div>
+      <div style="font-size:10px;opacity:.7">${students.filter(s=>s.fees.some(f=>!f.paid)).length} জনের বাকি</div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,var(--p),var(--v));color:#fff;border:none;text-align:center">
+      <div style="font-size:11px;opacity:.8">আদায়ের হার</div>
+      <div style="font-size:22px;font-weight:700;margin:6px 0">${Math.round(tc/(tc+td)*100)}%</div>
+      <div style="font-size:10px;opacity:.7">সামগ্রিক</div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-t">📅 মাসওয়ারি আদায়</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+      ${months.slice(0,5).map(m=>{
+        const p=students.reduce((a,s)=>a+(s.fees.find(f=>f.month===m&&f.paid)?s.fees.find(f=>f.month===m).amount:0),0);
+        const t=students.reduce((a,s)=>a+(s.fees.find(f=>f.month===m)?s.fees.find(f=>f.month===m).amount:0),0);
+        const pct=t?Math.round(p/t*100):0;
+        return `<div style="background:var(--bg);border-radius:9px;padding:10px;text-align:center;border:1px solid var(--border)${m===curMonth?';border-color:var(--p)':''}">
+          <div style="font-size:11px;font-weight:600;color:${m===curMonth?'var(--p)':'var(--dark)'}">${m}</div>
+          <div style="font-size:17px;font-weight:700;margin:4px 0;color:${m===curMonth?'var(--p)':'var(--dark)'}">${pct}%</div>
+          <div class="prog-w"><div class="prog-b" style="width:${pct}%;background:linear-gradient(90deg,var(--p),var(--g))"></div></div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div style="font-weight:700;font-size:13px">⚠️ বকেয়া তালিকা</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">${clsList.map(c=>`<button class="btn bo bsm" onclick="filterFeeC('${c}')">${c}</button>`).join('')}</div>
+    </div>
+    <div id="feeTable">${buildFeeTable(students.filter(s=>s.fees.some(f=>!f.paid)).slice(0,30))}</div>
+  </div>`);
+}
+function filterFeeC(c){document.getElementById('feeTable').innerHTML=buildFeeTable(students.filter(s=>s.class===c&&s.fees.some(f=>!f.paid)));}
+function buildFeeTable(list){
+  return `<div class="twrap"><table><thead><tr><th>স্টুডেন্ট</th><th>ক্লাস</th>${months.slice(0,5).map(m=>`<th>${m}</th>`).join('')}<th>মোট</th><th></th></tr></thead><tbody>
+  ${list.map(s=>{const due=s.fees.filter(f=>!f.paid).reduce((a,f)=>a+f.amount,0)+(!s.examFee.paid?s.examFee.amount:0);
+  return `<tr><td><div class="sa"><div class="av" style="background:${getAC(s.name)};width:28px;height:28px;border-radius:7px;font-size:10px">${s.name[0]}</div><div class="sn" style="font-size:11px">${s.name}</div></div></td>
+  <td style="font-size:11px">${s.class}</td>
+  ${months.slice(0,5).map(m=>{const f=s.fees.find(x=>x.month===m);return `<td>${f?`<span class="badge ${f.paid?'bdg':'bdr'}" style="font-size:9px">${f.paid?'✅':m===curMonth?'⏳':'❌'}</span>`:'—'}</td>`;}).join('')}
+  <td style="color:var(--rd);font-weight:700;font-size:12px">৳${due.toLocaleString()}</td>
+  <td><button class="btn bp bsm" onclick="viewStu('${s.id}')">দেখুন</button></td>
+  </tr>`;}).join('')}</tbody></table></div>`;
+}
+
+function renderAttendance(){
+  set(`
+  <div class="sh"><div class="st">📅 উপস্থিতি</div></div>
+  <div class="cls-grid">
+    ${clsList.map(c=>`<div class="cls-card ${c===curCls?'sel':''}" onclick="curCls='${c}';renderAttendance()">
+      <div class="ccn">${c}</div>
+      ${(()=>{const cl=students.filter(s=>s.class===c&&s.status==='active');const ab=cl.filter(s=>s.todayAtt==='A').length;
+      return `<div style="font-size:10px;color:var(--muted);margin-top:4px">✅${cl.length-ab} ❌${ab}</div>`;})()}
+    </div>`).join('')}
+  </div>
+  <div class="card">
+    <div class="card-t">${curCls} — আজকের উপস্থিতি (${todayStr})</div>
+    <div id="attStats" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">${getAttStats(curCls)}</div>
+    <div class="twrap"><table>
+      <thead><tr><th>রোল</th><th>নাম</th><th>আজকের অবস্থা</th><th>মোট উপস্থিত</th><th>হার</th></tr></thead>
+      <tbody id="attBody">${buildAttRows(curCls)}</tbody>
+    </table></div>
+  </div>`);
+}
+function getAttStats(cls){
+  const cl=students.filter(s=>s.class===cls&&s.status==='active');
+  const p=cl.filter(s=>s.todayAtt==='P').length,a=cl.filter(s=>s.todayAtt==='A').length,h=cl.filter(s=>s.todayAtt==='H').length;
+  return `<span class="badge bdg">✅ উপস্থিত: ${p}</span><span class="badge bdr">❌ অনুপস্থিত: ${a}</span><span class="badge bda">🏖️ ছুটি: ${h}</span>`;
+}
+function buildAttRows(cls){
+  return students.filter(s=>s.class===cls&&s.status==='active').map(s=>{
+    const total=s.att.present+s.att.absent;const pct=total?Math.round(s.att.present/total*100):0;
+    return `<tr id="arow_${s.id}">
+      <td>${s.roll}</td>
+      <td><div class="sa"><div class="av" style="background:${getAC(s.name)};width:28px;height:28px;border-radius:7px;font-size:10px">${s.name[0]}</div><div class="sn" style="font-size:12px">${s.name}</div></div></td>
+      <td><span id="abadge_${s.id}" class="badge ${s.todayAtt==='P'?'bdg':s.todayAtt==='A'?'bdr':'bda'}">${s.todayAtt==='P'?'✅':s.todayAtt==='A'?'❌':'🏖️'}</span></td>
+      <td style="font-size:12px">${s.att.present} দিন</td>
+      <td><span class="badge ${pct>=80?'bdg':pct>=60?'bda':'bdr'}">${pct}%</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderResults(){
+  set(`
+  <div class="sh"><div class="st">📝 রেজাল্ট</div></div>
+  <div class="cls-grid">
+    ${clsList.map(c=>`<div class="cls-card ${c===curCls?'sel':''}" onclick="curCls='${c}';renderResults()">
+      <div class="ccn">${c}</div>
+      ${(()=>{const cl=students.filter(s=>s.class===c&&s.results.length);
+      const avg=cl.length?Math.round(cl.reduce((a,s)=>{const r=s.results[0];return a+r.subjects.reduce((x,y)=>x+y.marks,0)/r.subjects.length;},0)/cl.length):0;
+      return `<div style="font-size:16px;font-weight:700;color:var(--p);margin:4px 0">${avg}%</div><div style="font-size:9px;color:var(--muted)">গড়</div>`;})()}
+    </div>`).join('')}
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div style="padding:12px 16px;border-bottom:1px solid var(--border);font-weight:700;font-size:13px">${curCls} — প্রথম সাময়িক রেজাল্ট</div>
+    <div class="twrap"><table>
+      <thead><tr><th>রোল</th><th>নাম</th><th>বাংলা</th><th>ইংরেজি</th><th>গণিত</th><th>বিজ্ঞান</th><th>ইতিহাস</th><th>গড়</th><th>গ্রেড</th></tr></thead>
+      <tbody>${students.filter(s=>s.class===curCls&&s.status==='active'&&s.results.length).map(s=>{
+        const r=s.results[0];const avg=(r.subjects.reduce((a,x)=>a+x.marks,0)/r.subjects.length).toFixed(0);
+        const gr=avg>=80?'A+':avg>=70?'A':avg>=60?'A-':avg>=50?'B':'C';
+        return `<tr><td>${s.roll}</td><td><div class="sn" style="font-size:12px">${s.name}</div></td>
+        ${r.subjects.map(sub=>`<td style="font-weight:600;color:${sub.marks>=80?'var(--gd)':sub.marks>=50?'var(--dark)':'var(--rd)'}">${sub.marks}</td>`).join('')}
+        <td style="font-weight:700">${avg}%</td>
+        <td><span class="badge ${gr==='A+'||gr==='A'?'bdg':gr==='A-'||gr==='B'?'bda':'bdr'}">${gr}</span></td></tr>`;
+      }).join('')}</tbody>
+    </table></div>
+  </div>`);
+}
+
+function renderTeachers(){
+  const tlist=[
+    {id:'TEACH001',name:'নাসরিন বেগম',class:'ক্লাস ৭',sub:'বাংলা ও ইংরেজি',ph:'01711111111'},
+    {id:'TEACH002',name:'রফিকুল ইসলাম',class:'ক্লাস ৬',sub:'গণিত ও বিজ্ঞান',ph:'01722222222'},
+    {id:'TEACH003',name:'মরিয়ম আক্তার',class:'ক্লাস ৮',sub:'সমাজ ও ধর্ম',ph:'01733333333'},
+    {id:'TEACH004',name:'রহিমা খানম',class:'ক্লাস ৯',sub:'ইংরেজি ও ইতিহাস',ph:'01744444444'},
+    {id:'TEACH005',name:'আবদুল মান্নান',class:'ক্লাস ১০',sub:'পদার্থ ও রসায়ন',ph:'01755555555'},
+  ];
+  set(`
+  <div class="sh"><div class="st">👩‍🏫 শিক্ষকবৃন্দ</div><button class="btn bp bsm">➕ নতুন শিক্ষক</button></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">
+    ${tlist.map(t=>`<div class="card" style="text-align:center">
+      <div class="av" style="background:linear-gradient(135deg,var(--p),var(--v));width:52px;height:52px;border-radius:14px;font-size:22px;margin:0 auto 10px">${t.name[0]}</div>
+      <div style="font-size:14px;font-weight:700">${t.name}</div>
+      <div style="font-size:11px;color:var(--p);margin:3px 0;font-weight:600">${t.class}</div>
+      <div style="font-size:11px;color:var(--muted)">${t.sub}</div>
+      <div style="margin-top:8px"><span class="badge bdg">✅ সক্রিয়</span></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px">ID: ${t.id} / 1234</div>
+    </div>`).join('')}
+  </div>`);
+}
+
+function renderAI(){
+  set(`
+  <div class="sh"><div class="st">🤖 AI সহকারী</div><span class="badge bdg">✅ অনলাইন</span></div>
+  <div class="ai-wrap">
+    <div class="ai-hdr">
+      <div class="ai-orb">🤖</div>
+      <div style="flex:1"><div style="color:#fff;font-weight:700;font-size:13px">শিক্ষক সফট AI</div>
+      <div style="color:rgba(255,255,255,.7);font-size:11px">বাংলা ও Banglish</div></div>
+      <div class="ai-on"></div>
+    </div>
+    <div class="ai-msgs" id="aiBox"></div>
+    <div class="ai-chips">
+      <span class="ai-chip" onclick="sendAI('ক্লাস ৯ আজ কতজন অনুপস্থিত?')">ক্লাস ৯ অনুপস্থিত</span>
+      <span class="ai-chip" onclick="sendAI('মোট বকেয়া কত?')">মোট বকেয়া</span>
+      <span class="ai-chip" onclick="sendAI('কোন ক্লাসে সবচেয়ে বেশি বকেয়া?')">সর্বোচ্চ বকেয়া</span>
+      <span class="ai-chip" onclick="sendAI('মোট স্টুডেন্ট কতজন?')">স্টুডেন্ট সংখ্যা</span>
+    </div>
+    <div class="ai-ir">
+      <input class="ai-inp" id="aiInp" placeholder="যেকোনো প্রশ্ন করুন..." onkeydown="if(event.key==='Enter')trigAI()">
+      <button class="ai-send" onclick="trigAI()">➤</button>
+    </div>
+  </div>`);
+  renderAIMsgs();
+}
+
+const aiKB={
+  'ক্লাস ৬|class 6':()=>{const c=students.filter(s=>s.class==='ক্লাস ৬'&&s.status==='active');const a=c.filter(s=>s.todayAtt==='A').length;return `ক্লাস ৬ রিপোর্ট:\n✅ উপস্থিত: ${c.length-a} জন\n❌ অনুপস্থিত: ${a} জন\n👥 মোট: ${c.length} জন`;},
+  'ক্লাস ৭|class 7':()=>{const c=students.filter(s=>s.class==='ক্লাস ৭'&&s.status==='active');const a=c.filter(s=>s.todayAtt==='A').length;return `ক্লাস ৭ রিপোর্ট:\n✅ উপস্থিত: ${c.length-a} জন\n❌ অনুপস্থিত: ${a} জন\n👥 মোট: ${c.length} জন`;},
+  'ক্লাস ৮|class 8':()=>{const c=students.filter(s=>s.class==='ক্লাস ৮'&&s.status==='active');const a=c.filter(s=>s.todayAtt==='A').length;return `ক্লাস ৮ রিপোর্ট:\n✅ উপস্থিত: ${c.length-a} জন\n❌ অনুপস্থিত: ${a} জন\n👥 মোট: ${c.length} জন`;},
+  'ক্লাস ৯|class 9':()=>{const c=students.filter(s=>s.class==='ক্লাস ৯'&&s.status==='active');const a=c.filter(s=>s.todayAtt==='A').length;return `ক্লাস ৯ রিপোর্ট:\n✅ উপস্থিত: ${c.length-a} জন\n❌ অনুপস্থিত: ${a} জন\n👥 মোট: ${c.length} জন`;},
+  'ক্লাস ১০|class 10':()=>{const c=students.filter(s=>s.class==='ক্লাস ১০'&&s.status==='active');const a=c.filter(s=>s.todayAtt==='A').length;return `ক্লাস ১০ রিপোর্ট:\n✅ উপস্থিত: ${c.length-a} জন\n❌ অনুপস্থিত: ${a} জন\n👥 মোট: ${c.length} জন`;},
+  'মোট বকেয়া|total due|baki|bakio':()=>{const t=students.reduce((a,s)=>a+s.fees.filter(f=>!f.paid).reduce((x,f)=>x+f.amount,0)+(!s.examFee.paid?s.examFee.amount:0),0);return `💰 মোট বকেয়া: ৳${t.toLocaleString()}\n${students.filter(s=>s.fees.some(f=>!f.paid)).length} জনের বেতন বাকি`;},
+  'কোন ক্লাস|highest|সর্বোচ্চ':()=>{const r=clsList.map(c=>{const t=students.filter(s=>s.class===c).reduce((a,s)=>a+s.fees.filter(f=>!f.paid).reduce((x,f)=>x+f.amount,0),0);return{c,t};}).sort((a,b)=>b.t-a.t);return `💰 ক্লাস ভিত্তিক বকেয়া:\n${r.map((x,i)=>`${i+1}. ${x.c}: ৳${x.t.toLocaleString()}`).join('\n')}`;},
+  'কতজন|total student|kotojun':()=>`👨‍🎓 স্টুডেন্ট:\nমোট: ${students.length}\n✅ সক্রিয়: ${students.filter(s=>s.status==='active').length}\n\n${clsList.map(c=>`${c}: ${students.filter(s=>s.class===c).length} জন`).join('\n')}`,
+  'আজ অনুপস্থিত|today absent':()=>{const a=students.filter(s=>s.todayAtt==='A');return `আজ মোট ${a.length} জন অনুপস্থিত:\n${clsList.map(c=>{const ca=a.filter(s=>s.class===c).length;return ca>0?`${c}: ${ca} জন`:null;}).filter(Boolean).join('\n')}`;},
+  'help|সাহায্য':()=>`আমি এসব বুঝি:\n• "ক্লাস ৯ কতজন অনুপস্থিত?"\n• "মোট বকেয়া কত?"\n• "কোন ক্লাসে বেশি বকেয়া?"\n• "মোট স্টুডেন্ট কতজন?"\n• "আজ কতজন অনুপস্থিত?"\n\nBanglish এও চলে! 😊`,
+};
+function trigAI(){const i=document.getElementById('aiInp');const q=i.value.trim();if(!q)return;sendAI(q);i.value='';}
+function sendAI(q){
+  chatHistory.push({r:'user',t:q});
+  renderAIMsgs();
+  const box=document.getElementById('aiBox');
+  if(box){box.innerHTML+=`<div class="ai-msg"><div class="ai-bot"><span class="typing"><span></span><span></span><span></span></span></div></div>`;box.scrollTop=box.scrollHeight;}
+  setTimeout(()=>{
+    const ql=q.toLowerCase();
+    let rep='এই প্রশ্নটি বুঝতে পারিনি। "help" লিখুন।';
+    for(const [k,fn] of Object.entries(aiKB)){if(k.split('|').some(x=>ql.includes(x))){rep=fn();break;}}
+    chatHistory.push({r:'bot',t:rep});renderAIMsgs();
+  },600);
+}
+function renderAIMsgs(){
+  const box=document.getElementById('aiBox');if(!box)return;
+  box.innerHTML=chatHistory.map(m=>`<div class="ai-msg"><div class="${m.r==='bot'?'ai-bot':'ai-usr'}" style="white-space:pre-line">${m.t}</div></div>`).join('');
+  box.scrollTop=box.scrollHeight;
+}
+
+function renderSettings(){
+  set(`
+  <div class="st" style="margin-bottom:16px">⚙️ সেটিংস</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="card">
+      <div class="card-t">🏫 স্কুলের তথ্য</div>
+      <div style="margin-bottom:11px"><label class="ffl">স্কুলের নাম</label><input class="ffi" value="গ্রিন ভিউ হাই স্কুল"></div>
+      <div style="margin-bottom:11px"><label class="ffl">ঠিকানা</label><input class="ffi" value="মিরপুর, ঢাকা"></div>
+      <div style="margin-bottom:14px"><label class="ffl">ফোন</label><input class="ffi" value="01712345678"></div>
+      <button class="btn bp" onclick="toast('✅ সেটিংস সেভ হয়েছে!')">💾 সেভ করুন</button>
+    </div>
+    <div class="card">
+      <div class="card-t">💰 ক্লাসওয়ারি বেতন</div>
+      ${clsList.map(c=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px">
+        <span style="font-weight:600">${c}</span><span style="color:var(--muted)">৳${clsFee[c]}/মাস</span>
+      </div>`).join('')}
+    </div>
+  </div>`);
+}
+
+// ===== TEACHER VIEWS =====
+function renderMyClass(){
+  const myCls=students.filter(s=>s.class==='ক্লাস ৭'&&s.status==='active');
+  const p=myCls.filter(s=>s.todayAtt==='P').length;
+  const a=myCls.filter(s=>s.todayAtt==='A').length;
+  set(`
+  <div class="sh"><div><div class="st">🏫 আমার ক্লাস — ক্লাস ৭</div><div style="font-size:11px;color:var(--muted);margin-top:2px">নাসরিন বেগম</div></div></div>
+  <div class="sg3" style="margin-bottom:14px">
+    <div class="scard"><div class="sc-ic" style="background:var(--pl)">👨‍🎓</div><div class="sc-val">${myCls.length}</div><div class="sc-lbl">মোট স্টুডেন্ট</div></div>
+    <div class="scard" id="pCount"><div class="sc-ic" style="background:var(--gl)">✅</div><div class="sc-val">${p}</div><div class="sc-lbl">আজ উপস্থিত</div></div>
+    <div class="scard" id="aCount"><div class="sc-ic" style="background:var(--rl)">❌</div><div class="sc-val">${a}</div><div class="sc-lbl">আজ অনুপস্থিত</div></div>
+  </div>
+  <div class="card">
+    <div class="card-t">📅 আজকের উপস্থিতি — ${todayStr}</div>
+    <div class="alert ab" style="margin-bottom:12px;font-size:12px">ℹ️ বাটনে চাপ দিন — সাথে সাথে আপডেট হবে</div>
+    <div class="twrap"><table>
+      <thead><tr><th>রোল</th><th>নাম</th><th>উপস্থিতি দিন</th><th>অবস্থা</th><th>এখন পর্যন্ত</th></tr></thead>
+      <tbody id="teachAttBody">
+        ${myCls.map(s=>`<tr id="tr_${s.id}">
+          <td>${s.roll}</td>
+          <td><div class="sa"><div class="av" style="background:${getAC(s.name)};width:28px;height:28px;border-radius:7px;font-size:10px">${s.name[0]}</div>
+          <div class="sn" style="font-size:12px">${s.name}</div></div></td>
+          <td>
+            <div class="att-tog">
+              <button class="att-btn ${s.todayAtt==='P'?'marked-p':''}" id="bp_${s.id}" onclick="markA('${s.id}','P')">✅</button>
+              <button class="att-btn ${s.todayAtt==='A'?'marked-a':''}" id="ba_${s.id}" onclick="markA('${s.id}','A')">❌</button>
+              <button class="att-btn ${s.todayAtt==='H'?'marked-h':''}" id="bh_${s.id}" onclick="markA('${s.id}','H')">🏖️</button>
+            </div>
+          </td>
+          <td id="abadge_t_${s.id}"><span class="badge ${s.todayAtt==='P'?'bdg':s.todayAtt==='A'?'bdr':'bda'}">${s.todayAtt==='P'?'✅ উপস্থিত':s.todayAtt==='A'?'❌ অনুপস্থিত':'🏖️ ছুটি'}</span></td>
+          <td style="font-size:11px;color:var(--muted)">${s.att.present} উপস্থিত / ${s.att.absent} অনুপস্থিত</td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>
+    <button class="btn bp" style="margin-top:14px;width:100%" onclick="toast('✅ '+todayStr+' এর উপস্থিতি সেভ হয়েছে!')">💾 সেভ করুন</button>
+  </div>`);
+}
+
+// ✅ REAL-TIME attendance mark — updates badge + counter
+function markA(id,status){
+  const s=students.find(x=>x.id===id);
+  s.todayAtt=status;
+  // Update buttons
+  ['P','A','H'].forEach(t=>{
+    const btn=document.getElementById(`b${t.toLowerCase()}_${id}`);
+    if(btn){btn.className='att-btn'+(status===t?` marked-${t.toLowerCase()}`:'');}
+  });
+  // Update badge
+  const badge=document.getElementById(`abadge_t_${id}`);
+  if(badge){badge.innerHTML=`<span class="badge ${status==='P'?'bdg':status==='A'?'bdr':'bda'}">${status==='P'?'✅ উপস্থিত':status==='A'?'❌ অনুপস্থিত':'🏖️ ছুটি'}</span>`;}
+  // Update counters
+  const myCls=students.filter(s=>s.class==='ক্লাস ৭'&&s.status==='active');
+  const pEl=document.getElementById('pCount');const aEl=document.getElementById('aCount');
+  if(pEl)pEl.querySelector('.sc-val').textContent=myCls.filter(s=>s.todayAtt==='P').length;
+  if(aEl)aEl.querySelector('.sc-val').textContent=myCls.filter(s=>s.todayAtt==='A').length;
+  toast(status==='P'?'✅ উপস্থিত মার্ক হয়েছে':status==='A'?'❌ অনুপস্থিত মার্ক হয়েছে':'🏖️ ছুটি মার্ক হয়েছে');
+}
+
+function renderGiveFee(){
+  const myCls=students.filter(s=>s.class==='ক্লাস ৭'&&s.status==='active');
+  set(`
+  <div class="sh"><div class="st">💰 ক্লাস ৭ — বেতনের তথ্য</div></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="twrap"><table>
+      <thead><tr><th>নাম</th>${months.slice(0,5).map(m=>`<th>${m}</th>`).join('')}<th>মোট বকেয়া</th></tr></thead>
+      <tbody>${myCls.slice(0,25).map(s=>{const due=s.fees.filter(f=>!f.paid).reduce((a,f)=>a+f.amount,0);
+      return `<tr><td><div class="sn" style="font-size:12px">${s.name}</div></td>
+      ${months.slice(0,5).map(m=>{const f=s.fees.find(x=>x.month===m);return `<td>${f?`<span class="badge ${f.paid?'bdg':'bdr'}" style="font-size:9px">${f.paid?'✅':m===curMonth?'⏳':'❌'}</span>`:'—'}</td>`;}).join('')}
+      <td style="color:${due>0?'var(--rd)':'var(--gd)'};font-weight:700;font-size:12px">৳${due.toLocaleString()}</td>
+      </tr>`;}).join('')}</tbody>
+    </table></div>
+  </div>`);
+}
+
+function renderGiveResult(){
+  const myCls=students.filter(s=>s.class==='ক্লাস ৭'&&s.status==='active');
+  set(`
+  <div class="sh"><div class="st">📝 ক্লাস ৭ — নম্বর দিন</div></div>
+  <div class="alert ab" style="margin-bottom:12px;font-size:12px">ℹ️ নম্বর পরিবর্তন করলে গড় সাথে সাথে আপডেট হবে</div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="twrap"><table>
+      <thead><tr><th>নাম</th><th>বাংলা</th><th>ইংরেজি</th><th>গণিত</th><th>বিজ্ঞান</th><th>গড়</th><th>গ্রেড</th></tr></thead>
+      <tbody id="resultBody">
+        ${buildResultRows(myCls.slice(0,20))}
+      </tbody>
+    </table></div>
+    <div style="padding:12px 16px;border-top:1px solid var(--border)">
+      <button class="btn bp" onclick="toast('✅ সব নম্বর সেভ হয়েছে!')">💾 সেভ করুন</button>
+    </div>
+  </div>`);
+}
+function buildResultRows(list){
+  return list.map(s=>{
+    const r=s.results[0];
+    const avg=(r.subjects.reduce((a,x)=>a+x.marks,0)/r.subjects.length).toFixed(1);
+    const gr=avg>=80?'A+':avg>=70?'A':avg>=60?'A-':avg>=50?'B':'C';
+    return `<tr>
+      <td><div class="sn" style="font-size:12px">${s.name}</div></td>
+      ${r.subjects.slice(0,4).map((sub,i)=>`<td>
+        <input type="number" min="0" max="100" value="${sub.marks}"
+          style="width:52px;padding:5px 7px;border:2px solid var(--border);border-radius:7px;font-size:12px;text-align:center;font-family:'Hind Siliguri',sans-serif;outline:none"
+          onfocus="this.style.borderColor='var(--p)'" onblur="this.style.borderColor='var(--border)'"
+          onchange="updateMark('${s.id}',${i},this.value)">
+      </td>`).join('')}
+      <td id="avg_${s.id}" style="font-weight:700;font-size:13px;color:${avg>=80?'var(--gd)':avg>=60?'var(--ad)':'var(--rd)'}">${avg}%</td>
+      <td id="gr_${s.id}"><span class="badge ${gr==='A+'||gr==='A'?'bdg':gr==='A-'||gr==='B'?'bda':'bdr'}">${gr}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ✅ REAL-TIME result update
+function updateMark(stuId,subIdx,val){
+  const s=students.find(x=>x.id===stuId);
+  const newVal=Math.min(100,Math.max(0,parseInt(val)||0));
+  s.results[0].subjects[subIdx].marks=newVal;
+  // Recalculate avg
+  const avg=(s.results[0].subjects.reduce((a,x)=>a+x.marks,0)/s.results[0].subjects.length).toFixed(1);
+  const gr=avg>=80?'A+':avg>=70?'A':avg>=60?'A-':avg>=50?'B':'C';
+  const avgEl=document.getElementById(`avg_${stuId}`);
+  const grEl=document.getElementById(`gr_${stuId}`);
+  if(avgEl){avgEl.textContent=avg+'%';avgEl.style.color=avg>=80?'var(--gd)':avg>=60?'var(--ad)':'var(--rd)';}
+  if(grEl){grEl.innerHTML=`<span class="badge ${gr==='A+'||gr==='A'?'bdg':gr==='A-'||gr==='B'?'bda':'bdr'}">${gr}</span>`;}
+  toast('📝 গড় আপডেট: '+avg+'%');
+}
+
+// ===== STUDENT VIEWS =====
+function renderMyProfile(){
+  const s=students[0];
+  const due=s.fees.filter(f=>!f.paid).reduce((a,f)=>a+f.amount,0)+(!s.examFee.paid?s.examFee.amount:0);
+  const avg=(s.results[0].subjects.reduce((a,x)=>a+x.marks,0)/s.results[0].subjects.length).toFixed(0);
+  const pct=Math.round(s.att.present/(s.att.present+s.att.absent)*100);
+  set(`
+  <div class="phero">
+    <div class="av" style="width:56px;height:56px;border-radius:16px;font-size:22px;margin-bottom:10px">${s.name[0]}</div>
+    <div style="font-size:18px;font-weight:700">${s.name}</div>
+    <div style="opacity:.8;font-size:12px;margin-top:3px">${s.class} • রোল: ${s.roll} • ${s.id}</div>
+    <div style="margin-top:8px"><span style="background:rgba(255,255,255,.2);padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600">✅ সক্রিয়</span></div>
+  </div>
+  <div class="sg4">
+    ${[
+      {ic:'💰',val:'৳'+due,lbl:'বকেয়া',c:'var(--rl)',vc:'var(--rd)'},
+      {ic:'📊',val:avg+'%',lbl:'সর্বশেষ গড়',c:'var(--pl)',vc:'var(--pd)'},
+      {ic:'✅',val:s.att.present,lbl:'উপস্থিত',c:'var(--gl)',vc:'var(--gd)'},
+      {ic:'📈',val:pct+'%',lbl:'উপস্থিতির হার',c:'var(--al)',vc:'var(--ad)'},
+    ].map(x=>`<div class="scard"><div class="sc-ic" style="background:${x.c}">${x.ic}</div><div class="sc-val" style="color:${x.vc}">${x.val}</div><div class="sc-lbl">${x.lbl}</div></div>`).join('')}
+  </div>
+  ${due>0?`<div class="alert ar">⚠️ <strong>৳${due.toLocaleString()}</strong> বেতন বাকি আছে।</div>`:`<div class="alert ag">✅ সব বেতন পরিশোধ হয়েছে!</div>`}`);
+}
+
+function renderMyFees(){
+  const s=students[0];
+  const paid=s.fees.filter(f=>f.paid).reduce((a,f)=>a+f.amount,0);
+  const due=s.fees.filter(f=>!f.paid).reduce((a,f)=>a+f.amount,0)+(!s.examFee.paid?s.examFee.amount:0);
+  set(`
+  <div class="st" style="margin-bottom:14px">💰 আমার বেতনের তথ্য</div>
+  <div class="sg3" style="margin-bottom:16px">
+    <div class="scard"><div class="sc-val" style="color:var(--gd)">৳${paid.toLocaleString()}</div><div class="sc-lbl">পরিশোধিত</div></div>
+    <div class="scard"><div class="sc-val" style="color:var(--rd)">৳${due.toLocaleString()}</div><div class="sc-lbl">বকেয়া</div></div>
+    <div class="scard"><div class="sc-val">${s.fees.filter(f=>f.paid).length}/${s.fees.length}</div><div class="sc-lbl">মাস পরিশোধ</div></div>
+  </div>
+  <div class="card">
+    <div class="card-t">📅 মাসওয়ারি বেতন</div>
+    <div class="fee-mths">
+      ${s.fees.map(f=>`<div class="fee-m ${f.paid?'paid':'unpaid'} ${f.month===curMonth?'cur':''}">
+        <div class="fmn" style="color:${f.paid?'var(--gd)':'var(--rd)'}">${f.month}</div>
+        <div class="fma" style="color:${f.paid?'var(--gd)':'var(--rd)'}">৳${f.amount.toLocaleString()}</div>
+        <div class="fms">${f.paid?`✅ ${f.date}`:'⏳ বাকি'}</div>
+      </div>`).join('')}
+      <div class="fee-m ${s.examFee.paid?'paid':'unpaid'}">
+        <div class="fmn" style="font-size:9px;color:${s.examFee.paid?'var(--gd)':'var(--rd)'}">পরীক্ষা ফি</div>
+        <div class="fma" style="color:${s.examFee.paid?'var(--gd)':'var(--rd)'}">৳${s.examFee.amount}</div>
+        <div class="fms">${s.examFee.paid?'✅ পরিশোধ':'⚠️ বাকি'}</div>
+      </div>
+    </div>
+  </div>`);
+}
+
+function renderMyResults(){
+  const s=students[0];
+  set(`
+  <div class="st" style="margin-bottom:14px">📝 আমার রেজাল্ট</div>
+  ${s.results.map(r=>{
+    const avg=(r.subjects.reduce((a,x)=>a+x.marks,0)/r.subjects.length).toFixed(0);
+    const gr=avg>=80?'A+':avg>=70?'A':avg>=60?'A-':avg>=50?'B':'C';
+    return `<div class="card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="font-size:14px;font-weight:700">${r.exam}</div>
+        <div style="text-align:right"><div style="font-size:20px;font-weight:700;color:${avg>=80?'var(--gd)':avg>=60?'var(--ad)':'var(--rd)'}">${avg}%</div>
+        <span class="badge ${gr==='A+'||gr==='A'?'bdg':gr==='A-'||gr==='B'?'bda':'bdr'}">${gr}</span></div>
+      </div>
+      ${r.subjects.map(sub=>{const pct=(sub.marks/sub.total*100).toFixed(0);const g=sub.marks>=80?'A+':sub.marks>=70?'A':sub.marks>=60?'A-':sub.marks>=50?'B':'C';
+      return `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)">
+        <div style="width:70px;font-size:12px;font-weight:500">${sub.sub}</div>
+        <div class="prog-w" style="flex:1"><div class="prog-b" style="width:${pct}%;background:${sub.marks>=80?'linear-gradient(90deg,var(--g),var(--s))':sub.marks>=60?'linear-gradient(90deg,var(--a),var(--r))':'linear-gradient(90deg,var(--r),var(--rd))'}"></div></div>
+        <div style="width:50px;text-align:right;font-size:12px;font-weight:600">${sub.marks}/100</div>
+        <span class="badge ${sub.marks>=70?'bdg':sub.marks>=50?'bda':'bdr'}" style="min-width:30px;justify-content:center">${g}</span>
+      </div>`;}).join('')}
+    </div>`;
+  }).join('')}`);
+}
+
+function renderMyAtt(){
+  const s=students[0];
+  const total=s.att.present+s.att.absent;
+  const pct=Math.round(s.att.present/total*100);
+  set(`
+  <div class="st" style="margin-bottom:14px">📅 আমার উপস্থিতি</div>
+  <div class="sg3" style="margin-bottom:14px">
+    <div class="scard"><div class="sc-val" style="color:var(--gd)">${s.att.present}</div><div class="sc-lbl">উপস্থিত</div></div>
+    <div class="scard"><div class="sc-val" style="color:var(--rd)">${s.att.absent}</div><div class="sc-lbl">অনুপস্থিত</div></div>
+    <div class="scard"><div class="sc-val" style="color:${pct>=80?'var(--gd)':pct>=60?'var(--ad)':'var(--rd)'}">${pct}%</div><div class="sc-lbl">হার</div></div>
+  </div>
+  ${pct<75?`<div class="alert ar">⚠️ উপস্থিতির হার ${pct}% — ৭৫% এর নিচে!</div>`:''}
+  <div class="card">
+    <div class="card-t">মার্চ ২০২৫ — প্রতিদিনের উপস্থিতি</div>
+    <div class="att-cal-hdr">${['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'].map(d=>`<div class="ach">${d}</div>`).join('')}</div>
+    <div class="att-cal">${s.att.days.map(d=>`<div class="acd ${d==='P'?'acp':d==='A'?'aca':'acH'}">${d==='P'?'✓':d==='A'?'✗':'—'}</div>`).join('')}</div>
+    <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+      ${[['acp','উপস্থিত'],['aca','অনুপস্থিত'],['acH','ছুটি']].map(([cls,lbl])=>`<div style="display:flex;align-items:center;gap:5px;font-size:11px"><div style="width:11px;height:11px;border-radius:3px" class="${cls}"></div>${lbl}</div>`).join('')}
+    </div>
+  </div>`);
+}
+
+// ===== STUDENT DETAIL MODAL =====
+function viewStu(id){
+  const s=students.find(x=>x.id===id);if(!s)return;
+  const due=s.fees.filter(f=>!f.paid).reduce((a,f)=>a+f.amount,0)+(!s.examFee.paid?s.examFee.amount:0);
+  const paid=s.fees.filter(f=>f.paid).reduce((a,f)=>a+f.amount,0);
+  const pct=Math.round(s.att.present/(s.att.present+s.att.absent||1)*100);
+  document.getElementById('modalBody').innerHTML=`
+    <div class="mhdr"><div class="mt">👤 ${s.name}</div><button class="mc" onclick="closeM()">✕</button></div>
+    <div style="background:linear-gradient(135deg,var(--p),var(--g));border-radius:11px;padding:16px;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:11px">
+      <div class="av" style="width:48px;height:48px;border-radius:13px;font-size:20px">${s.name[0]}</div>
+      <div style="flex:1">
+        <div style="font-size:15px;font-weight:700">${s.name}</div>
+        <div style="opacity:.8;font-size:11px">${s.class} • রোল: ${s.roll} • ${s.id}</div>
+        <div style="opacity:.8;font-size:11px">📱 ${s.phone}</div>
+      </div>
+      <span style="background:rgba(255,255,255,.2);padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600">${s.status==='active'?'✅ সক্রিয়':'❌ নিষ্ক্রিয়'}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px">
+      <div style="background:var(--gl);border-radius:9px;padding:11px;text-align:center"><div style="font-size:14px;font-weight:700;color:var(--gd)">৳${paid.toLocaleString()}</div><div style="font-size:10px;color:var(--gd)">পরিশোধ</div></div>
+      <div style="background:var(--rl);border-radius:9px;padding:11px;text-align:center"><div style="font-size:14px;font-weight:700;color:var(--rd)">৳${due.toLocaleString()}</div><div style="font-size:10px;color:var(--rd)">বকেয়া</div></div>
+      <div style="background:var(--sl);border-radius:9px;padding:11px;text-align:center"><div style="font-size:14px;font-weight:700;color:var(--sd)">${pct}%</div><div style="font-size:10px;color:var(--sd)">উপস্থিতি</div></div>
+    </div>
+    <div style="font-weight:700;font-size:12px;margin-bottom:9px">💰 মাসওয়ারি বেতন</div>
+    <div class="fee-mths">
+      ${s.fees.map((f,i)=>`<div class="fee-m ${f.paid?'paid':'unpaid'}" ${!f.paid?`onclick="payFee('${s.id}',${i})" style="cursor:pointer"`:''}>
+        <div class="fmn" style="color:${f.paid?'var(--gd)':'var(--rd)'}">${f.month}</div>
+        <div class="fma" style="color:${f.paid?'var(--gd)':'var(--rd)'}">৳${f.amount}</div>
+        <div class="fms">${f.paid?'✅ পরিশোধ':'⏳ ট্যাপ করুন'}</div>
+      </div>`).join('')}
+      <div class="fee-m ${s.examFee.paid?'paid':'unpaid'}" ${!s.examFee.paid?`onclick="payExam('${s.id}')" style="cursor:pointer"`:''}>
+        <div class="fmn" style="font-size:9px;color:${s.examFee.paid?'var(--gd)':'var(--rd)'}">পরীক্ষা ফি</div>
+        <div class="fma" style="color:${s.examFee.paid?'var(--gd)':'var(--rd)'}">৳${s.examFee.amount}</div>
+        <div class="fms">${s.examFee.paid?'✅ পরিশোধ':'⏳ ট্যাপ করুন'}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn ${s.status==='active'?'br2':'bg2'} bsm" style="flex:1" onclick="toggleStu('${s.id}')">${s.status==='active'?'❌ নিষ্ক্রিয় করুন':'✅ সক্রিয় করুন'}</button>
+      <button class="btn bp bsm" style="flex:1" onclick="closeM();toast('🖨️ প্রিন্ট হচ্ছে...')">🖨️ প্রিন্ট করুন</button>
+    </div>`;
+  openM();
+}
+function payFee(stuId,idx){students.find(s=>s.id===stuId).fees[idx].paid=true;students.find(s=>s.id===stuId).fees[idx].date='আজকে';toast('✅ বেতন নেওয়া হয়েছে!');viewStu(stuId);}
+function payExam(stuId){students.find(s=>s.id===stuId).examFee.paid=true;toast('✅ পরীক্ষার ফি নেওয়া হয়েছে!');viewStu(stuId);}
+function toggleStu(stuId){const s=students.find(x=>x.id===stuId);s.status=s.status==='active'?'inactive':'active';toast(s.status==='active'?'✅ সক্রিয় করা হয়েছে':'⚠️ নিষ্ক্রিয় করা হয়েছে');viewStu(stuId);}
+
+// ADD STUDENT
+function openAddStu(){
+  document.getElementById('modalBody').innerHTML=`
+    <div class="mhdr"><div class="mt">➕ নতুন স্টুডেন্ট</div><button class="mc" onclick="closeM()">✕</button></div>
+    <div class="fg2">
+      <div><label class="ffl">পূর্ণ নাম *</label><input class="ffi" id="nn" placeholder="নাম লিখুন"></div>
+      <div><label class="ffl">ক্লাস *</label><select class="ffsel" id="nc">${clsList.map(c=>`<option>${c}</option>`).join('')}</select></div>
+      <div><label class="ffl">রোল নম্বর</label><input class="ffi" id="nr" placeholder="রোল"></div>
+      <div><label class="ffl">লিঙ্গ</label><select class="ffsel" id="ng"><option>ছেলে</option><option>মেয়ে</option></select></div>
+      <div style="grid-column:1/-1"><label class="ffl">অভিভাবকের ফোন</label><input class="ffi" id="np" placeholder="01XXXXXXXXX"></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn bo" onclick="closeM()">বাতিল</button>
+      <button class="btn bp" onclick="saveNewStu()">✅ যোগ করুন</button>
+    </div>`;
+  openM();
+}
+function saveNewStu(){
+  const name=document.getElementById('nn').value.trim();
+  if(!name){toast('❌ নাম লিখুন!');return;}
+  const cls=document.getElementById('nc').value;
+  const newId='STU'+String(students.length+1).padStart(3,'0');
+  students.push({id:newId,name,class:cls,roll:document.getElementById('nr').value||'—',gender:document.getElementById('ng').value,status:'active',phone:document.getElementById('np').value||'—',session:'২০২৪-২০২৫',fees:months.slice(0,5).map(m=>({month:m,amount:clsFee[cls]||800,paid:false,date:'—'})),examFee:{name:'বার্ষিক পরীক্ষা ফি',amount:clsExamFee[cls]||300,paid:false},results:[],att:{present:0,absent:0,holiday:0,days:[]},todayAtt:'P'});
+  closeM();toast(`✅ ${name} যোগ হয়েছে! আইডি: ${newId}`);
+  renderClasses();
+}
+
+function openM(){document.getElementById('modal').classList.add('open');}
+function closeM(){document.getElementById('modal').classList.remove('open');}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+document.getElementById('tbDate').textContent='📅 '+todayStr;
+</script>
+</body>
+</html>
